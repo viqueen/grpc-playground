@@ -9,7 +9,7 @@ import (
 func (u *userService) CreateUser(ctx context.Context, request *usermgtV1.CreateUserRequest) (*usermgtV1.CreateUserResponse, error) {
 	user := &usermgtV1.User{
 		Id:   uuid.Must(uuid.NewV4()).String(),
-		Name: request.Name,
+		Name: request.GetName(),
 	}
 
 	u.store.Create(user)

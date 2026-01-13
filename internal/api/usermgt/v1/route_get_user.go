@@ -8,7 +8,7 @@ import (
 )
 
 func (u *userService) GetUser(ctx context.Context, request *usermgtV1.GetUserRequest) (*usermgtV1.GetUserResponse, error) {
-	user, ok := u.store.Get(request.Id)
+	user, ok := u.store.Get(request.GetId())
 	if !ok {
 		return nil, status.Errorf(codes.NotFound, "user with id %s not found", request.Id)
 	}

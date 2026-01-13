@@ -9,8 +9,8 @@ import (
 func (p *projectService) CreateProject(ctx context.Context, request *projectmgtV1.CreateProjectRequest) (*projectmgtV1.CreateProjectResponse, error) {
 	project := &projectmgtV1.Project{
 		Id:    uuid.Must(uuid.NewV4()).String(),
-		Name:  request.Name,
-		Owner: request.Owner,
+		Name:  request.GetName(),
+		Owner: request.GetOwner(),
 	}
 
 	p.store.Create(project)
