@@ -6,6 +6,9 @@ import (
 )
 
 func (p *projectService) ListProjects(ctx context.Context, request *projectmgtV1.ListProjectsRequest) (*projectmgtV1.ListProjectsResponse, error) {
-	//TODO implement me
-	panic("implement me")
+	projects := p.store.List()
+
+	return &projectmgtV1.ListProjectsResponse{
+		Items: projects,
+	}, nil
 }

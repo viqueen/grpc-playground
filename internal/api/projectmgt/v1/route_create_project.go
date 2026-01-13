@@ -2,10 +2,20 @@ package api_projectmgt_v1
 
 import (
 	"context"
+	"github.com/gofrs/uuid/v5"
 	projectmgtV1 "github.com/viqueen/grpc-playground/api/go-sdk/projectmgt/v1"
 )
 
 func (p *projectService) CreateProject(ctx context.Context, request *projectmgtV1.CreateProjectRequest) (*projectmgtV1.CreateProjectResponse, error) {
-	//TODO implement me
-	panic("implement me")
+	project := &projectmgtV1.Project{
+		Id:    uuid.Must(uuid.NewV4()).String(),
+		Name:  request.Name,
+		Owner: request.Owner,
+	}
+
+	p.store.Create(project)
+
+	return &projectmgtV1.CreateProjectResponse{
+		Item: project,
+	}, nil
 }

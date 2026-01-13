@@ -6,6 +6,9 @@ import (
 )
 
 func (u *userService) ListUsers(ctx context.Context, request *usermgtV1.ListUsersRequest) (*usermgtV1.ListUsersResponse, error) {
-	//TODO implement me
-	panic("implement me")
+	users := u.store.List()
+
+	return &usermgtV1.ListUsersResponse{
+		Items: users,
+	}, nil
 }
