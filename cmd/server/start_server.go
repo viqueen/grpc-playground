@@ -6,13 +6,6 @@ import (
 	"google.golang.org/grpc"
 	"log"
 	"net"
-	"time"
-)
-
-const (
-	ReadTimeout  = 5 * time.Second
-	WriteTimeout = 10 * time.Second
-	IdleTimeout  = 120 * time.Second
 )
 
 func startServer(cfg config.Config, server *grpc.Server) {
