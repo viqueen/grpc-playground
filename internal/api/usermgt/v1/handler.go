@@ -18,7 +18,8 @@ func newUserService() usermgtV1.UserServiceServer {
 
 type Dependencies struct{}
 
-func Register(server *grpc.Server, _ Dependencies) {
+func Register(server *grpc.Server, _ Dependencies) usermgtV1.UserServiceServer {
 	service := newUserService()
 	usermgtV1.RegisterUserServiceServer(server, service)
+	return service
 }

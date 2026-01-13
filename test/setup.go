@@ -25,8 +25,10 @@ func setup(t *testing.T) testClients {
 	listener := bufconn.Listen(bufSize)
 
 	server := grpc.NewServer()
-	apiusermgtv1.Register(server, apiusermgtv1.Dependencies{})
-	apiprojectmgtv1.Register(server, apiprojectmgtv1.Dependencies{})
+	userService := apiusermgtv1.Register(server, apiusermgtv1.Dependencies{})
+	_ = apiprojectmgtv1.Register(server, apiprojectmgtv1.Dependencies{
+		UserService: userService,
+	})
 
 	go func() {
 		if err := server.Serve(listener); err != nil {

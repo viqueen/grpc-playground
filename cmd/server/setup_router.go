@@ -10,8 +10,10 @@ import (
 func setupRouter(_ config.Config, _ *dependencies) *grpc.Server {
 	server := grpc.NewServer()
 
-	apiusermgtv1.Register(server, apiusermgtv1.Dependencies{})
-	apiprojectmgtv1.Register(server, apiprojectmgtv1.Dependencies{})
+	userService := apiusermgtv1.Register(server, apiusermgtv1.Dependencies{})
+	_ = apiprojectmgtv1.Register(server, apiprojectmgtv1.Dependencies{
+		UserService: userService,
+	})
 
 	return server
 }
