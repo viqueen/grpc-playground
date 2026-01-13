@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "buf/validate/validate.proto";
+import "usermgt/v1/refs.proto";
+
+option go_package = "github.com/viqueen/grpc-playground/api/go-sdk/projectmgt/v1;projectmgtV1";
+
+package projectmgt.v1;
+
+message Project {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  string name = 2 [(buf.validate.field).string.max_len = 150];
+  usermgt.v1.UserRef owner = 3;
+}

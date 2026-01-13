@@ -1,0 +1,12 @@
+version: v2
+plugins:
+  # go-sdk
+  - remote: buf.build/protocolbuffers/go
+    out: api/go-sdk
+    opt: paths=source_relative
+  - remote: buf.build/grpc/go:v1.6.0
+    out: api/go-sdk
+    opt: paths=source_relative
+
+inputs:
+  - directory: protos

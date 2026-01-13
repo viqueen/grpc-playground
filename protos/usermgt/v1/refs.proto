@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/viqueen/grpc-playground/api/go-sdk/usermgt/v1;usermgtV1";
+
+package usermgt.v1;
+
+message UserRef {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+}
